@@ -1,0 +1,11 @@
+VentusForge\IndexManager\IndexClientFactoryInterface:
+  className: 'VentusForge\IndexManager\IndexClientFactory'
+
+'VentusForge.IndexManager:IndexManagerLogger':
+  className: Psr\Log\LoggerInterface
+  scope: singleton
+  factoryObjectName: Neos\Flow\Log\PsrLoggerFactoryInterface
+  factoryMethodName: get
+  arguments:
+    1:
+      value: indexManagerLogger
