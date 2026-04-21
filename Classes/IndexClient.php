@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace VentusForge\IndexManager;
 
 use Neos\Flow\Annotations as Flow;
+use Psr\Http\Message\ResponseInterface;
 use VentusForge\IndexManager\Exceptions\ClientException;
 
 class IndexClient extends AbstractClient
@@ -90,6 +91,19 @@ class IndexClient extends AbstractClient
         }
 
         return $success;
+    }
+
+    /**
+     * Get information about an index
+     * 
+     * @param string $indexName
+     * @return ResponseInterface
+     */
+    public function indexGet(string $indexName): ResponseInterface
+    {
+        $response = $this->get('/' . $indexName);
+
+        return $response;
     }
 
     /**
@@ -208,4 +222,18 @@ class IndexClient extends AbstractClient
 
         return true;
     }
+
+    /**
+     * Get information about an alias
+     * 
+     * @param string $aliasName
+     * @return ResponseInterface
+     */
+    public function aliasGet(string $aliasName): ResponseInterface
+    {
+        $response = $this->get('/_alias/'. $aliasName);
+
+        return $response;
+    }
+
 }
