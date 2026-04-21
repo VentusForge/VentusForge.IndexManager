@@ -115,9 +115,14 @@ class IndexClient extends AbstractClient
      * @throws ClientException
      * @return bool
      */
-    public function aliasPut(string $aliasName, string $indexName): bool
+    public function aliasPut(string $aliasName, string $indexName, ?bool $isWriteIndex = null): bool
     {
-        $response = $this->put('/' . $indexName . '/_alias/' . $aliasName, []);
+        $data = [];
+        if ($isWriteIndex !== null) {
+            $data['is_write_index'] = $isWriteIndex;
+        }
+
+        $response = $this->put('/' . $indexName . '/_alias/' . $aliasName, $data);
         $success = $response->getStatusCode() === 200;
         
         if (!$success) {
