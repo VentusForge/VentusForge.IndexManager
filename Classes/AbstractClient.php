@@ -173,14 +173,23 @@ abstract class AbstractClient
      * 
      * @param string $path
      * @throws ClientException
+     * @param array|string|null $body
      * @return ResponseInterface
      */
-    protected function delete(string $path): ResponseInterface
+    protected function delete(string $path, array|string|null $body = null): ResponseInterface
     {
         try {
             $uri = $this->getUri($path);
 
-            return $this->browser->request($uri, 'DELETE');
+            if (is_array($body)) {
+                $body = json_encode($body);
+            }
+
+            return $this->browser->request(
+                uri: $uri,
+                method: 'DELETE',
+                content: $body
+            );
         } catch (InfiniteRedirectionException $e) {
             throw new ClientException('Failed to DELETE data from index: ' . $e->getMessage(), 1776342198);
         }

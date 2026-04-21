@@ -243,4 +243,31 @@ class IndexClient extends AbstractClient
         return $response;
     }
 
+    /**
+     * Delete documents by query
+     * 
+     * @param string $indexName
+     * @param string $query
+     * @return ResponseInterface
+     */
+    public function queryDelete(string $indexName,string|array $query): ResponseInterface
+    {
+        $response = $this->post('/' . $indexName . '/_delete_by_query', $query);
+
+        return $response;
+    }
+
+    /**
+     * Execute a bulk request
+     * 
+     * @param string $indexName
+     * @param string $query
+     * @return ResponseInterface
+     */
+    public function queryBulk(string $indexName, string $query): ResponseInterface
+    {
+        $response = $this->post('/' . $indexName . '/_bulk', $query);
+
+        return $response;
+    }
 }
