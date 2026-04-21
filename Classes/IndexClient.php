@@ -125,6 +125,8 @@ class IndexClient extends AbstractClient
                 'response' => $response->getBody()->getContents(),
                 'statuscode' => $response->getStatusCode(),
             ]);
+
+            throw new ClientException('Failed to put alias: ' . $aliasName . '; Status Code: ' . $response->getStatusCode(), 1776342199);
         }
 
         if ($response->getStatusCode() === 403) {
@@ -200,6 +202,11 @@ class IndexClient extends AbstractClient
     public function aliasDelete(string $aliasName): bool
     {
         $aliasesResponse = $this->get('/_alias/'. $aliasName);
+
+        // if the alias does not exist, return true
+        if ($aliasesResponse->getStatusCode() === 404) {
+            return true;
+        }
 
         if ($aliasesResponse->getStatusCode() !== 200) {
             $this->indexManagerLogger->error(
