@@ -270,4 +270,19 @@ class IndexClient extends AbstractClient
 
         return $response;
     }
+
+    /**
+     * Add a document to an index
+     * 
+     * @param string $indexName
+     * @param string $document
+     * @param array $data
+     * @return ResponseInterface
+     */
+    public function documentPut(string $indexName, string $document, array $data): ResponseInterface
+    {
+        $response = $this->post('/' . $indexName . '/_doc/' . $document, $data);
+
+        return $response;
+    }
 }
